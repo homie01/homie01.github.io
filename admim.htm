@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Travel Booking</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f4f8;
+        padding: 40px;
+      }
+
+      h2 {
+        text-align: center;
+        color: #0077b6;
+        margin-bottom: 30px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      th,
+      td {
+        padding: 15px;
+        border: 1px solid #ccc;
+        text-align: center;
+      }
+
+      th {
+        background-color: #0077b6;
+        color: white;
+      }
+
+      button {
+        padding: 8px 12px;
+        background-color: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color: #b02a37;
+      }
+
+      .no-data {
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+      }
+
+      .back-btn {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        background: #0077b6;
+        color: white;
+        text-decoration: none;
+        text-align: center;
+        border-radius: 6px;
+        width: 200px;
+      }
+
+      .back-btn:hover {
+        background: #005f8c;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Admin Panel - Booking Management</h2>
+    <div id="tableContainer"></div>
+
+    <a href="main.htm" class="back-btn">Back to Home</a>
+
+    <script>
+      // Load bookings from localStorage (modify this to support multiple later)
+      let booking = localStorage.getItem('bookingDetails');
+      let bookings = booking ? [JSON.parse(booking)] : [];
+
+      const tableContainer = document.getElementById('tableContainer');
+
+      function renderTable() {
+        if (bookings.length === 0) {
+          tableContainer.innerHTML =
+            '<p class="no-data">No bookings found.</p>';
+          return;
+        }
+
+        let tableHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Destination</th>
+              <th>Vehicle</th>
+              <th>Timing</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+        bookings.forEach((b, index) => {
+          tableHTML += `
+          <tr>
+            <td>${b.name}</td>
+            <td>${b.email}</td>
+            <td>${b.destination}</td>
+            <td>${b.vehicle}</td>
+            <td>${b.timing}</td>
+            <td>${b.date}</td>
+            <td><button onclick="deleteBooking(${index})">Delete</button></td>
+          </tr>
+        `;
+        });
+
+        tableHTML += `
+          </tbody>
+        </table>
+      `;
+
+        tableContainer.innerHTML = tableHTML;
+      }
+
+      function deleteBooking(index) {
+        bookings.splice(index, 1);
+        localStorage.removeItem('bookingDetails'); // since only one booking is stored
+        renderTable();
+      }
+
+      renderTable();
+    </script>
+  </body>
+</html>
